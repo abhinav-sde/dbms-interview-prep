@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#06080e" />
+  <meta name="description" content="RDBMS Fundamentals &amp; Database Concepts" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Outfit:wght@500;600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../assets/site.css" />
+  <title>RDBMS Fundamentals &amp; Database Concepts — DBMS Master</title>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand-link" href="../../index.html">
+        <span class="brand-logo-icon" aria-hidden="true"></span>
+        <span class="brand-text">
+          <span class="brand-title">DBMS Master</span>
+          <span class="brand-tagline">Relational · NoSQL · Transactions</span>
+        </span>
+      </a>
+      <nav class="desktop-nav" aria-label="Main Navigation">
+        <ul class="nav-links">
+          <li><a class="nav-link" href="../../tracks/nosql/index.html" title="NOSQL">T1</a></li><li><a class="nav-link active" href="../../tracks/rdbms/index.html" title="RDBMS">T2</a></li><li><a class="nav-link" href="../../tracks/overview/index.html" title="Overview">T3</a></li>
+          <li><a class="nav-link" href="../../guide.html">Guide</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button class="search-trigger-btn" type="button" data-open-search aria-label="Search notes">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span class="search-label">Search</span>
+          <kbd class="search-kbd">Ctrl K</kbd>
+        </button>
+        <button id="mobile-nav-toggle" class="mobile-nav-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+          <span class="hamburger-line"></span><span class="hamburger-line"></span><span class="hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div id="mobile-nav-backdrop" class="mobile-nav-backdrop" hidden></div>
+  <nav id="mobile-nav-panel" class="mobile-nav-panel" hidden>
+    <div class="mobile-nav-header">
+      <span>Navigate</span>
+      <button id="mobile-nav-close" class="mobile-nav-close" type="button" aria-label="Close menu">✕</button>
+    </div>
+    <ul class="mobile-nav-links">
+      <li><a class="mobile-nav-link" href="../../index.html">Home</a></li>
+      <li><a class="mobile-nav-link" href="../../tracks/nosql/index.html">NOSQL</a></li><li><a class="mobile-nav-link active" href="../../tracks/rdbms/index.html">RDBMS</a></li><li><a class="mobile-nav-link" href="../../tracks/overview/index.html">Overview</a></li>
+      <li><a class="mobile-nav-link" href="../../guide.html">Guide</a></li>
+    </ul>
+  </nav>
+  <main class="wrap">
+    <p class="breadcrumb-nav"><a href="../../index.html">Home</a> / <a href="../../tracks/rdbms/index.html">RDBMS</a> / <span>RDBMS Fundamentals &amp; Database Concepts</span></p>
+        <article class="prose"><h1 id="rdbms-fundamentals-database-concepts">RDBMS Fundamentals &amp; Database Concepts</h1>
+<p>Welcome to the RDBMS Interview Questions repository. This guide consists of 50+ granular topics covering everything from core architecture to advanced analytical design patterns.</p>
+<h2 id="table-of-contents">Table of Contents</h2>
+<h3 id="1-database-basics-architecture">1. Database Basics &amp; Architecture</h3>
+<ul>
+<li>1.1 <a href="#11-what-is-a-database">What is a Database?</a></li>
+<li>1.2 <a href="#12-what-is-the-difference-between-dbms-and-rdbms">What is the difference between DBMS and RDBMS?</a></li>
+<li>1.3 <a href="#13-what-is-the-relational-model-and-its-properties">What is the Relational Model and its properties?</a></li>
+<li>1.4 <a href="#14-what-are-the-benefits-of-the-relational-model">What are the benefits of the Relational Model?</a></li>
+<li>1.5 <a href="#15-what-are-tables-rows-and-columns">What are Tables, Rows, and Columns?</a></li>
+<li>1.6 <a href="#16-what-is-er-entity-relationship-modeling">What is ER (Entity-Relationship) Modeling?</a></li>
+<li>1.7 <a href="#17-what-are-the-types-of-relationships-11-1n-mn">What are the types of Relationships (1:1, 1:N, M:N)?</a></li>
+<li>1.8 <a href="#18-what-is-the-difference-between-logical-and-physical-schema">What is the difference between Logical and Physical Schema?</a></li>
+</ul>
+<h3 id="2-data-types-storage">2. Data Types &amp; Storage</h3>
+<ul>
+<li>2.1 <a href="#21-what-are-the-principles-for-choosing-data-types">What are the principles for choosing Data Types?</a></li>
+<li>2.2 <a href="#22-numeric-data-types-int-decimal-vs-float">Numeric Data Types: INT, DECIMAL, vs FLOAT</a></li>
+<li>2.3 <a href="#23-string-data-types--collation-char-vs-varchar">String Data Types &amp; Collation (CHAR vs VARCHAR)</a></li>
+<li>2.4 <a href="#24-handling-date-time-and-timezones">Handling Date, Time, and Timezones</a></li>
+<li>2.5 <a href="#25-working-with-semi-structured-data-jsonxml">Working with Semi-structured Data (JSON/XML)</a></li>
+<li>2.6 <a href="#26-choosing-primary-key-types-bigint-vs-uuid">Choosing Primary Key Types: BIGINT vs UUID</a></li>
+<li>2.7 <a href="#27-three-valued-logic-and-null-handling">Three-Valued Logic and NULL Handling</a></li>
+<li>2.8 <a href="#28-binary-data-types-blob-and-bytea">Binary Data Types: BLOB and BYTEA</a></li>
+</ul>
+<h3 id="3-constraints-integrity">3. Constraints &amp; Integrity</h3>
+<ul>
+<li>3.1 <a href="#31-what-is-entity-integrity-primary-keys">What is Entity Integrity (Primary Keys)?</a></li>
+<li>3.2 <a href="#32-what-is-referential-integrity-foreign-keys">What is Referential Integrity (Foreign Keys)?</a></li>
+<li>3.3 <a href="#33-foreign-key-actions-cascade-set-null-restrict">Foreign Key Actions: CASCADE, SET NULL, RESTRICT</a></li>
+<li>3.4 <a href="#34-what-is-domain-integrity-check-default-not-null">What is Domain Integrity? (CHECK, DEFAULT, NOT NULL)</a></li>
+<li>3.5 <a href="#35-unique-constraints-and-business-identifiers">Unique Constraints and Business Identifiers</a></li>
+<li>3.6 <a href="#36-assertion-and-triggers-vs-constraints">Assertion and Triggers vs Constraints</a></li>
+</ul>
+<h3 id="4-normalization-deep-dive">4. Normalization Deep Dive</h3>
+<ul>
+<li>4.1 <a href="#41-what-is-the-purpose-of-normalization">What is the purpose of Normalization?</a></li>
+<li>4.2 <a href="#42-what-are-functional-dependencies-fds">What are Functional Dependencies (FDs)?</a></li>
+<li>4.3 <a href="#43-1nf-atomic-values-and-repeating-groups">1NF: Atomic Values and Repeating Groups</a></li>
+<li>4.4 <a href="#44-2nf-removing-partial-dependencies">2NF: Removing Partial Dependencies</a></li>
+<li>4.5 <a href="#45-3nf-removing-transitive-dependencies">3NF: Removing Transitive Dependencies</a></li>
+<li>4.6 <a href="#46-bcnf-boycecodd-normal-form">BCNF: Boyce–Codd Normal Form</a></li>
+<li>4.7 <a href="#47-4nf-multi-valued-dependencies-mvds">4NF: Multi-valued Dependencies (MVDs)</a></li>
+<li>4.8 <a href="#48-5nf-join-dependencies-pjnf">5NF: Join Dependencies (PJ/NF)</a></li>
+<li>4.9 <a href="#49-what-are-database-anomalies">What are Database Anomalies?</a></li>
+<li>4.10 <a href="#410-denormalization-when-and-why">Denormalization: When and Why?</a></li>
+<li>4.11 <a href="#411-standard-normalization-workflow">Standard Normalization Workflow</a></li>
+</ul>
+<h3 id="5-transactions-concurrency">5. Transactions &amp; Concurrency</h3>
+<ul>
+<li>5.1 <a href="#51-acid-properties-deep-dive">ACID Properties Deep Dive</a></li>
+<li>5.2 <a href="#52-atomicity-rollback-and-wal">Atomicity: Rollback and WAL</a></li>
+<li>5.3 <a href="#53-consistency-database-state-invariants">Consistency: Database State Invariants</a></li>
+<li>5.4 <a href="#54-isolation-levels-and-ansi-standards">Isolation Levels and ANSI Standards</a></li>
+<li>5.5 <a href="#55-isolation-phenomena-dirty-read-phantoms-write-skew">Isolation Phenomena: Dirty Read, Phantoms, Write Skew</a></li>
+<li>5.6 <a href="#56-durability-disk-flushing-and-checkpoints">Durability: Disk Flushing and Checkpoints</a></li>
+<li>5.7 <a href="#57-what-is-mvcc-multi-version-concurrency-control">What is MVCC (Multi-Version Concurrency Control)?</a></li>
+<li>5.8 <a href="#58-locking-mechanisms-s-x-u-and-intent-locks">Locking Mechanisms: S, X, U, and Intent Locks</a></li>
+<li>5.9 <a href="#59-deadlocks-detection-and-resolution">Deadlocks: Detection and Resolution</a></li>
+<li>5.10 <a href="#510-optimistic-vs-pessimistic-concurrency">Optimistic vs Pessimistic Concurrency</a></li>
+<li>5.11 <a href="#511-what-is-the-cap-theorem">What is the CAP Theorem?</a></li>
+<li>5.12 <a href="#512-why-is-partition-tolerance-mandatory-in-distributed-systems">Why is Partition Tolerance mandatory in Distributed Systems?</a></li>
+<li>5.13 <a href="#513-detailed-comparison-cp-vs-ap-systems">Detailed Comparison: CP vs AP Systems</a></li>
+<li>5.14 <a href="#514-what-is-the-base-model">What is the BASE Model?</a></li>
+<li>5.15 <a href="#515-strong-consistency-vs-eventual-consistency">Strong Consistency vs Eventual Consistency</a></li>
+<li>5.16 <a href="#516-what-is-the-pacelc-theorem">What is the PACELC Theorem?</a></li>
+</ul>
+<h3 id="6-indexing-performance">6. Indexing &amp; Performance</h3>
+<ul>
+<li>6.1 <a href="#61-how-do-indexes-work">How do Indexes work?</a></li>
+<li>6.2 <a href="#62-b-tree-vs-bplus-tree-index-structures">B-Tree vs B+Tree Index Structures</a></li>
+<li>6.3 <a href="#63-clustered-vs-non-clustered-indexes">Clustered vs Non-Clustered Indexes</a></li>
+<li>6.4 <a href="#64-composite-indexes-the-leftmost-prefix-rule">Composite Indexes: The Leftmost Prefix Rule</a></li>
+<li>6.5 <a href="#65-what-is-a-covering-index">What is a Covering Index?</a></li>
+<li>6.6 <a href="#66-sargability-writing-index-optimized-queries">SARGability: Writing Index-Optimized Queries</a></li>
+<li>6.7 <a href="#67-full-text-search-and-specialized-indexes-gingist">Full-Text Search and Specialized Indexes (GIN/GiST)</a></li>
+<li>6.8 <a href="#68-index-fragmentation-and-maintenance">Index Fragmentation and Maintenance</a></li>
+</ul>
+<h3 id="7-database-design-patterns-olap">7. Database Design Patterns (OLAP)</h3>
+<ul>
+<li>7.1 <a href="#71-oltp-vs-olap-architecture">OLTP vs OLAP Architecture</a></li>
+<li>7.2 <a href="#72-star-schema-facts-and-dimensions">Star Schema: Facts and Dimensions</a></li>
+<li>7.3 <a href="#73-snowflake-schema-normalized-dimensions">Snowflake Schema: Normalized Dimensions</a></li>
+<li>7.4 <a href="#74-fact-tables-transactional-vs-snapshot">Fact Tables: Transactional vs Snapshot</a></li>
+<li>7.5 <a href="#75-dimension-types-junk-degenerate-bridge">Dimension Types: Junk, Degenerate, Bridge</a></li>
+<li>7.6 <a href="#76-scd-types-1-2-and-3-slowly-changing-dimensions">SCD Types 1, 2, and 3 (Slowly Changing Dimensions)</a></li>
+</ul>
+<hr />
+<h2 id="1-database-basics-architecture">1. Database Basics &amp; Architecture</h2>
+<h3 id="1-1-what-is-a-database">1.1 What is a Database?</h3>
+<ul>
+<li>A persistent, organized collection of structured data plus metadata enabling efficient storage, retrieval, security, integrity, and performance.</li>
+<li><strong>Core components</strong>: data files, catalog (schema metadata), transaction log/WAL, buffer pool, query optimizer, execution engine, lock/MVCC manager, background maintenance (VACUUM, checkpoints, statistics).</li>
+</ul>
+<h3 id="1-2-what-is-the-difference-between-dbms-and-rdbms">1.2 What is the difference between DBMS and RDBMS?</h3>
+<ul>
+<li><strong>DBMS</strong>: generic data management; may be hierarchical, network, document, key–value, etc.</li>
+<li><strong>RDBMS</strong>: implements the relational model with relations (tables), tuples (rows), attributes (columns), schemas, keys, SQL, ACID, normalization, and declarative constraints.</li>
+<li><strong>Practical upshot</strong>: portability of concepts, stricter integrity, transaction guarantees.</li>
+</ul>
+<h3 id="1-3-what-is-the-relational-model-and-its-properties">1.3 What is the Relational Model and its properties?</h3>
+<ul>
+<li><strong>Definition</strong>: A data model based on first-order predicate logic where data is represented as relations (tables).</li>
+<li><strong>Properties</strong>: </li>
+<li><strong>Set Semantics</strong>: Rows are unordered and unique.</li>
+<li><strong>Logical Independence</strong>: The application is decoupled from the physical storage.</li>
+<li><strong>Closure</strong>: The result of a relational operation is itself a relation.</li>
+<li><strong>Declarative Algebra</strong>: Operations like Projection, Selection, Join, Union.</li>
+</ul>
+<h3 id="1-4-what-are-the-benefits-of-the-relational-model">1.4 What are the benefits of the Relational Model?</h3>
+<ul>
+<li><strong>Predictability</strong>: Strict schemas ensure data consistency.</li>
+<li><strong>Optimization</strong>: The query optimizer can determine the best execution path without programmer intervention.</li>
+<li><strong>Decoupling</strong>: Changes to physical storage (indexes, partitions) don't require rewriting application code.</li>
+</ul>
+<h3 id="1-5-what-are-tables-rows-and-columns">1.5 What are Tables, Rows, and Columns?</h3>
+<ul>
+<li><strong>Tables</strong>: Model entities (e.g., Users) or relationships (e.g., Orders).</li>
+<li><strong>Rows (Tuples)</strong>: Specific instances of an entity.</li>
+<li><strong>Columns (Attributes)</strong>: Typed properties of the entity (e.g., Email, BirthDate) with constraints like <code>NOT NULL</code>.</li>
+</ul>
+<h3 id="1-6-what-is-er-entity-relationship-modeling">1.6 What is ER (Entity-Relationship) Modeling?</h3>
+<ul>
+<li>A high-level conceptual data model used to capture the requirements of a database.</li>
+<li><strong>Goal</strong>: Identify Entities (nouns), Attributes (adjectives), and Relationships (verbs).</li>
+<li><strong>Mapping</strong>: Entities become tables, attributes become columns, and identifiers become primary keys.</li>
+</ul>
+<h3 id="1-7-what-are-the-types-of-relationships-1-1-1-n-m-n">1.7 What are the types of Relationships (1:1, 1:N, M:N)?</h3>
+<ul>
+<li><strong>1:1</strong>: One row in Table A relates to exactly one in Table B. Often merged or linked via unique Foreign Key.</li>
+<li><strong>1:N</strong>: One row in Table A relates to many in Table B. Requires a Foreign Key on the &quot;N&quot; side.</li>
+<li><strong>M:N</strong>: Many rows in Table A relate to many in Table B. Requires a <strong>Junction/Bridge Table</strong> with two Foreign Keys.</li>
+</ul>
+<h3 id="1-8-what-is-the-difference-between-logical-and-physical-schema">1.8 What is the difference between Logical and Physical Schema?</h3>
+<ul>
+<li><strong>Logical Schema</strong>: Focuses on data organization (tables, columns, normalization, naming conventions).</li>
+<li><strong>Physical Schema</strong>: Focuses on performance and storage (indexing, partitioning, compression, filegroups, tablespaces).</li>
+</ul>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<hr />
+<h2 id="2-data-types-storage">2. Data Types &amp; Storage</h2>
+<h3 id="2-1-what-are-the-principles-for-choosing-data-types">2.1 What are the principles for choosing Data Types?</h3>
+<ul>
+<li><strong>Narrowest Type</strong>: Choose the smallest size that fits the data to reduce I/O.</li>
+<li><strong>Consistency</strong>: Match units (e.g., USD, grams) and precision across the system.</li>
+<li><strong>Native Types</strong>: Prefer native types (DATE/TIMESTAMP) over strings to enable indexing and date math.</li>
+</ul>
+<h3 id="2-2-numeric-data-types-int-decimal-vs-float">2.2 Numeric Data Types: INT, DECIMAL, vs FLOAT</h3>
+<ul>
+<li><strong>INT/BIGINT</strong>: For whole numbers and primary keys.</li>
+<li><strong>DECIMAL(p,s)</strong>: Exact fixed-point for money and precise calculations.</li>
+<li><strong>FLOAT/DOUBLE</strong>: Approximate precision for scientific measurements; <strong>never use for money</strong>.</li>
+</ul>
+<h3 id="2-3-string-data-types-collation-char-vs-varchar">2.3 String Data Types &amp; Collation (CHAR vs VARCHAR)</h3>
+<ul>
+<li><strong>CHAR(n)</strong>: Fixed-width; pads with spaces. Use for stable-length codes (e.g., ISO Country Codes).</li>
+<li><strong>VARCHAR(n)</strong>: Variable-width. Use for most text. <code>n</code> restricts the max length.</li>
+<li><strong>Collation</strong>: Rules for sorting and comparing characters (e.g., Case Sensitivity, Accent Sensitivity).</li>
+</ul>
+<h3 id="2-4-handling-date-time-and-timezones">2.4 Handling Date, Time, and Timezones</h3>
+<ul>
+<li><strong>DATE</strong>: YYYY-MM-DD.</li>
+<li><strong>TIMESTAMP/DATETIME</strong>: Includes time component.</li>
+<li><strong>Best Practice</strong>: Always store dates in <strong>UTC</strong> at the database level and convert to the user's timezone at the application/UI level.</li>
+</ul>
+<h3 id="2-5-working-with-semi-structured-data-json-xml">2.5 Working with Semi-structured Data (JSON/XML)</h3>
+<ul>
+<li>Modern RDBMS (PostgreSQL, SQL Server, MySQL) support JSON types.</li>
+<li><strong>JSONB</strong> (PostgreSQL): Binary format that is indexable via GIN indexes.</li>
+<li><strong>Use Case</strong>: Great for flexible schemas or sparse attributes, but avoid for core relational data to maintain 1NF.</li>
+</ul>
+<h3 id="2-6-choosing-primary-key-types-bigint-vs-uuid">2.6 Choosing Primary Key Types: BIGINT vs UUID</h3>
+<ul>
+<li><strong>BIGINT</strong>: High performance, ever-increasing (good for B-Tree locality), but exposes record counts.</li>
+<li><strong>UUID (v7)</strong>: Globally unique, non-sequential (though v7 is time-ordered), hides record counts, but wider (16 bytes vs 8).</li>
+</ul>
+<h3 id="2-7-three-valued-logic-and-null-handling">2.7 Three-Valued Logic and NULL Handling</h3>
+<ul>
+<li>SQL uses <strong>TRUE, FALSE, and UNKNOWN</strong>.</li>
+<li><code>NULL = NULL</code> is UNKNOWN, not TRUE.</li>
+<li><strong>Tip</strong>: Prefer <code>NOT NULL</code> with sensible defaults (e.g., <code>0</code>) to simplify application logic and improve index selectivity.</li>
+</ul>
+<h3 id="2-8-binary-data-types-blob-and-bytea">2.8 Binary Data Types: BLOB and BYTEA</h3>
+<ul>
+<li>Used for storing small binaries (hashes, salt) or smaller images.</li>
+<li><strong>Tip</strong>: For large files (MP4s, high-res images), store them in Object Storage (S3/Azure Blob) and store only the URL/Path in the database.</li>
+</ul>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<hr />
+<h2 id="3-constraints-integrity">3. Constraints &amp; Integrity</h2>
+<h3 id="3-1-what-is-entity-integrity-primary-keys">3.1 What is Entity Integrity (Primary Keys)?</h3>
+<ul>
+<li>Ensures that every row in a table is uniquely identifiable and that the primary key is never NULL.</li>
+<li><strong>Surrogate PK</strong>: Artificial ID (Serial/Auto-increment).</li>
+<li><strong>Natural PK</strong>: Real-world unique identifier (e.g., SSN, Email) - risky if business rules change.</li>
+</ul>
+<h3 id="3-2-what-is-referential-integrity-foreign-keys">3.2 What is Referential Integrity (Foreign Keys)?</h3>
+<ul>
+<li>Ensures that the relationship between two tables remains consistent. A Foreign Key in a child table must exist as a Primary Key in the parent table.</li>
+</ul>
+<h3 id="3-3-foreign-key-actions-cascade-set-null-restrict">3.3 Foreign Key Actions: CASCADE, SET NULL, RESTRICT</h3>
+<ul>
+<li><strong>CASCADE</strong>: Deleting/Updating parent also deletes/updates children.</li>
+<li><strong>SET NULL</strong>: Parent deletion sets child FK to NULL.</li>
+<li><strong>RESTRICT/NO ACTION</strong>: Prevents deletion of the parent if children exist.</li>
+</ul>
+<h3 id="3-4-what-is-domain-integrity-check-default-not-null">3.4 What is Domain Integrity? (CHECK, DEFAULT, NOT NULL)</h3>
+<ul>
+<li><strong>CHECK</strong>: Enforces custom rules (e.g., <code>CHECK (price &gt; 0)</code>).</li>
+<li><strong>DEFAULT</strong>: Provides a value if none is supplied.</li>
+<li><strong>NOT NULL</strong>: Prevents missing data.</li>
+</ul>
+<h3 id="3-5-unique-constraints-and-business-identifiers">3.5 Unique Constraints and Business Identifiers</h3>
+<ul>
+<li>Enforces that all values in a column are unique.</li>
+<li>Useful for columns that aren't the Primary Key but must be distinct, like Usernames or Passport Numbers.</li>
+</ul>
+<h3 id="3-6-assertion-and-triggers-vs-constraints">3.6 Assertion and Triggers vs Constraints</h3>
+<ul>
+<li><strong>Constraints</strong>: Declarative, fast, and optimized by the engine.</li>
+<li><strong>Triggers</strong>: Procedural, slower, and harder to debug. Use constraints whenever possible.</li>
+</ul>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<hr />
+<h2 id="4-normalization-deep-dive">4. Normalization Deep Dive</h2>
+<h3 id="4-1-what-is-the-purpose-of-normalization">4.1 What is the purpose of Normalization?</h3>
+<ul>
+<li>Goal: <strong>Reduce redundancy</strong>, prevent integrity anomalies, and ensure each &quot;fact&quot; is stored exactly once.</li>
+</ul>
+<h3 id="4-2-what-are-functional-dependencies-fds">4.2 What are Functional Dependencies (FDs)?</h3>
+<ul>
+<li>If column A determines column B (<code>A -&gt; B</code>), then for every value of A, there is one and only one value of B. This is the foundation of normalization.</li>
+</ul>
+<h3 id="4-3-1nf-atomic-values-and-repeating-groups">4.3 1NF: Atomic Values and Repeating Groups</h3>
+<ul>
+<li>No multi-valued attributes (arrays, comma-separated lists).</li>
+<li>Each column must contain atomic (indivisible) values.</li>
+</ul>
+<h3 id="4-4-2nf-removing-partial-dependencies">4.4 2NF: Removing Partial Dependencies</h3>
+<ul>
+<li>Applies to composite primary keys. No non-key attribute should depend on only a <em>part</em> of a composite key.</li>
+</ul>
+<h3 id="4-5-3nf-removing-transitive-dependencies">4.5 3NF: Removing Transitive Dependencies</h3>
+<ul>
+<li>No non-key attribute should depend on another non-key attribute. &quot;Attributes must depend on the key, the whole key, and nothing but the key.&quot;</li>
+</ul>
+<h3 id="4-6-bcnf-boyce-codd-normal-form">4.6 BCNF: Boyce–Codd Normal Form</h3>
+<ul>
+<li>A stricter version of 3NF. For every functional dependency <code>X -&gt; Y</code>, <code>X</code> must be a super key.</li>
+</ul>
+<h3 id="4-7-4nf-multi-valued-dependencies-mvds">4.7 4NF: Multi-valued Dependencies (MVDs)</h3>
+<ul>
+<li>Removes independent multi-valued facts. For example, if a &quot;Chef&quot; has multiple &quot;Specialties&quot; AND multiple &quot;Languages&quot;, these should be in separate tables.</li>
+</ul>
+<h3 id="4-8-5nf-join-dependencies-pj-nf">4.8 5NF: Join Dependencies (PJ/NF)</h3>
+<ul>
+<li>A table is in 5NF if it cannot be decomposed into smaller tables that, when joined back, produce spurious rows.</li>
+</ul>
+<h3 id="4-9-what-are-database-anomalies">4.9 What are Database Anomalies?</h3>
+<ul>
+<li><strong>Insertion</strong>: Can't add a student unless they join a course.</li>
+<li><strong>Update</strong>: Changing a course name requires updating 1000 student rows.</li>
+<li><strong>Deletion</strong>: Deleting the last student in a course accidentally deletes the course info.</li>
+</ul>
+<h3 id="4-10-denormalization-when-and-why">4.10 Denormalization: When and Why?</h3>
+<ul>
+<li>Used to speed up reads in reporting/OLAP environments by reducing the number of joins.</li>
+<li><strong>Costs</strong>: Slower writes, increased storage, and risk of data inconsistency.</li>
+</ul>
+<h3 id="4-11-standard-normalization-workflow">4.11 Standard Normalization Workflow</h3>
+<ol>
+<li>Identify all functional dependencies.</li>
+<li>Break into 1NF (atomicity).</li>
+<li>Break into 2NF (remove partial dependencies).</li>
+<li>Break into 3NF (remove transitive dependencies).</li>
+<li>Refine into BCNF/4NF if complex relationships exist.</li>
+</ol>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<hr />
+<h2 id="5-transactions-concurrency">5. Transactions &amp; Concurrency</h2>
+<h3 id="5-1-acid-properties-deep-dive">5.1 ACID Properties Deep Dive</h3>
+<ul>
+<li><strong>Atomicity</strong>: All or nothing.</li>
+<li><strong>Consistency</strong>: Database moves from one valid state to another.</li>
+<li><strong>Isolation</strong>: Concurrent transactions don't interfere.</li>
+<li><strong>Durability</strong>: Committed data is permanent.</li>
+</ul>
+<h3 id="5-2-atomicity-rollback-and-wal">5.2 Atomicity: Rollback and WAL</h3>
+<ul>
+<li>Guaranteed via <strong>Write-Ahead Logging (WAL)</strong>. Changes are written to the log first; if a crash occurs, the DB uses the log to redo or undo changes.</li>
+</ul>
+<h3 id="5-3-consistency-database-state-invariants">5.3 Consistency: Database State Invariants</h3>
+<ul>
+<li>Enforced through constraints (PK, FK, CHECK). If a transaction violates a constraint, the whole transaction is rolled back to maintain consistency.</li>
+</ul>
+<h3 id="5-4-isolation-levels-and-ansi-standards">5.4 Isolation Levels and ANSI Standards</h3>
+<ul>
+<li><strong>Read Uncommitted</strong>: See uncommitted data (Dirty Read).</li>
+<li><strong>Read Committed</strong>: Only see committed data (Default).</li>
+<li><strong>Repeatable Read</strong>: Re-reading a row gives the same result.</li>
+<li><strong>Serializable</strong>: Full sequential execution behavior.</li>
+</ul>
+<h3 id="5-5-isolation-phenomena-dirty-read-phantoms-write-skew">5.5 Isolation Phenomena: Dirty Read, Phantoms, Write Skew</h3>
+<ul>
+<li><strong>Dirty Read</strong>: Reading uncommitted data.</li>
+<li><strong>Non-Repeatable Read</strong>: Row value changes between two reads.</li>
+<li><strong>Phantom Read</strong>: New rows appear in a range query.</li>
+<li><strong>Write Skew</strong>: A concurrency anomaly where two transactions overlap and result in a logically invalid state (common in Snapshot Isolation).</li>
+</ul>
+<h3 id="5-6-durability-disk-flushing-and-checkpoints">5.6 Durability: Disk Flushing and Checkpoints</h3>
+<ul>
+<li>Commits are only acknowledged once the log is flushed to physical disk. <strong>Checkpoints</strong> periodically sync the data files with the log to speed up recovery.</li>
+</ul>
+<h3 id="5-7-what-is-mvcc-multi-version-concurrency-control">5.7 What is MVCC (Multi-Version Concurrency Control)?</h3>
+<ul>
+<li>A method to allow readers and writers to operate without blocking each other. Each reader sees a &quot;snapshot&quot; (version) of the data from the time the transaction started.</li>
+</ul>
+<h3 id="5-8-locking-mechanisms-s-x-u-and-intent-locks">5.8 Locking Mechanisms: S, X, U, and Intent Locks</h3>
+<ul>
+<li><strong>Shared (S)</strong>: For reading.</li>
+<li><strong>Exclusive (X)</strong>: For writing.</li>
+<li><strong>Update (U)</strong>: Prevents deadlocks during read-then-write operations.</li>
+<li><strong>Intent Locks</strong>: Signal that a lower-level (row) lock is held.</li>
+</ul>
+<h3 id="5-9-deadlocks-detection-and-resolution">5.9 Deadlocks: Detection and Resolution</h3>
+<ul>
+<li>A cycle where Transaction A waits for B, and B waits for A.</li>
+<li><strong>Resolution</strong>: The DB engine detects the cycle and &quot;kills&quot; one transaction (the victim) to let the other proceed.</li>
+</ul>
+<h3 id="5-10-optimistic-vs-pessimistic-concurrency">5.10 Optimistic vs Pessimistic Concurrency</h3>
+<ul>
+<li><strong>Pessimistic</strong>: Locks data immediately. Good for high write contention.</li>
+<li><strong>Optimistic</strong>: No initial locks; checks for changes at commit time (using a version/timestamp). Good for read-heavy apps.</li>
+</ul>
+<h3 id="5-11-what-is-the-cap-theorem">5.11 What is the CAP Theorem?</h3>
+<ul>
+<li><strong>Consistency</strong>: Every read receives the most recent write or an error.</li>
+<li><strong>Availability</strong>: Every request receives a (non-error) response, without the guarantee that it contains the most recent write.</li>
+<li><strong>Partition Tolerance</strong>: The system continues to operate despite an arbitrary number of messages being dropped or delayed by the network between nodes.</li>
+<li><strong>The Trade-off</strong>: In a distributed system, partitions (P) are inevitable (network failures). Therefore, when a partition occurs, you must choose between C (Stop serving requests to stay consistent) or A (Serve potentially stale data to stay available).</li>
+</ul>
+<h3 id="5-12-why-is-partition-tolerance-mandatory-in-distributed-systems">5.12 Why is Partition Tolerance mandatory in Distributed Systems?</h3>
+<ul>
+<li>Networks are unreliable. You cannot guarantee perfect communication between nodes.</li>
+<li>Since P is a given, the real choice is between <strong>CP</strong> (Consistency over Availability) and <strong>AP</strong> (Availability over Consistency).</li>
+</ul>
+<h3 id="5-13-detailed-comparison-cp-vs-ap-systems">5.13 Detailed Comparison: CP vs AP Systems</h3>
+<ul>
+<li><strong>CP (Consistency / Partition Tolerance)</strong>:</li>
+<li><strong>Behavior</strong>: When a partition occurs, the system protects consistency. It may reject writes or reads if it cannot guarantee the data is up-to-date.</li>
+<li><strong>Examples</strong>: HBase, MongoDB (default), Redis (Sentinel/Cluster), RDBMS with synchronous replication.</li>
+<li><strong>Use Case</strong>: Financial systems, Inventory management (double-booking is unacceptable).</li>
+<li><strong>AP (Availability / Partition Tolerance)</strong>:</li>
+<li><strong>Behavior</strong>: Prioritizes uptime. Nodes accept writes even if they cannot communicate with peers. Data reconciles later.</li>
+<li><strong>Examples</strong>: Cassandra, DynamoDB, Couchbase, DNS.</li>
+<li><strong>Use Case</strong>: Social media feeds, Shopping carts, Real-time analytics where staleness is tolerable.</li>
+</ul>
+<h3 id="5-14-what-is-the-base-model">5.14 What is the BASE Model?</h3>
+<ul>
+<li><strong>Basically Available</strong>: The system guarantees availability (often using replication).</li>
+<li><strong>Soft State</strong>: The state of the system may change over time, even without input (due to background syncing).</li>
+<li><strong>Eventual Consistency</strong>: The system will stop changing and become consistent once it stops receiving input.</li>
+<li><strong>Contrast</strong>: BASE is the philosophy for AP systems, while ACID is for CP/Single-node systems.</li>
+</ul>
+<h3 id="5-15-strong-consistency-vs-eventual-consistency">5.15 Strong Consistency vs Eventual Consistency</h3>
+<ul>
+<li><strong>Strong Consistency</strong>: Linearity. After a write is acknowledged, any subsequent read (from any node) returns that value.</li>
+<li><strong>Eventual Consistency</strong>: After a write, reads may return stale values for a short period (inconsistency window), but all nodes will eventually converge.</li>
+<li><strong>Read-Your-Writes</strong>: A consistency model where a user always sees their own updates, even if other users see stale data.</li>
+</ul>
+<h3 id="5-16-what-is-the-pacelc-theorem">5.16 What is the PACELC Theorem?</h3>
+<ul>
+<li>An extension to CAP describing trade-offs during <em>normal</em> operations.</li>
+<li><strong>Statement</strong>: If there is a Partition (P), choose between Availability (A) and Consistency (C). <strong>Else (E)</strong> (no partition), choose between Latency (L) and Consistency (C).</li>
+<li><strong>Significance</strong>: CAP only explains failure modes. PACELC explains why synchronous replication (Consistency) slows down the system (Latency) even when the network is fine.</li>
+</ul>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<hr />
+<h2 id="6-indexing-performance">6. Indexing &amp; Performance</h2>
+<h3 id="6-1-how-do-indexes-work">6.1 How do Indexes work?</h3>
+<ul>
+<li>Indexes are secondary data structures (usually B-Trees) that allow the engine to find rows without scanning the entire table.</li>
+</ul>
+<h3 id="6-2-b-tree-vs-b-tree-index-structures">6.2 B-Tree vs B+Tree Index Structures</h3>
+<ul>
+<li><strong>B-Tree</strong>: Keys and values are stored in all nodes.</li>
+<li><strong>B+Tree</strong>: Values only in leaf nodes; leaves are linked for extremely fast range scans. <strong>Standard for RDBMS.</strong></li>
+</ul>
+<h3 id="6-3-clustered-vs-non-clustered-indexes">6.3 Clustered vs Non-Clustered Indexes</h3>
+<ul>
+<li><strong>Clustered</strong>: Tables are stored physically in the index's order. Only one per table.</li>
+<li><strong>Non-Clustered</strong>: A separate list of pointers to the actual data rows.</li>
+</ul>
+<h3 id="6-4-composite-indexes-the-leftmost-prefix-rule">6.4 Composite Indexes: The Leftmost Prefix Rule</h3>
+<ul>
+<li>An index on <code>(FirstName, LastName)</code> can be used for searches on <code>FirstName</code> or <code>FirstName + LastName</code>, but <strong>not</strong> <code>LastName</code> alone.</li>
+</ul>
+<h3 id="6-5-what-is-a-covering-index">6.5 What is a Covering Index?</h3>
+<ul>
+<li>A Non-Clustered index that includes all the columns requested in a query (via <code>INCLUDE</code> in SQL Server). The engine never has to &quot;look up&quot; the main table.</li>
+</ul>
+<h3 id="6-6-sargability-writing-index-optimized-queries">6.6 SARGability: Writing Index-Optimized Queries</h3>
+<ul>
+<li><strong>Search ARGument-able</strong>. </li>
+<li><strong>BAD</strong>: <code>WHERE UPPER(Email) = 'FOO@BAR.COM'</code> (Function prevents index use).</li>
+<li><strong>GOOD</strong>: <code>WHERE Email = 'foo@bar.com'</code>.</li>
+</ul>
+<h3 id="6-7-full-text-search-and-specialized-indexes-gin-gist">6.7 Full-Text Search and Specialized Indexes (GIN/GiST)</h3>
+<ul>
+<li><strong>Full-Text</strong>: Linguistic search (stemming, ranking).</li>
+<li><strong>GIN (Generalized Inverted Index)</strong>: Used for arrays and JSONB containment.</li>
+<li><strong>GiST</strong>: Used for geometric and range data.</li>
+</ul>
+<h3 id="6-8-index-fragmentation-and-maintenance">6.8 Index Fragmentation and Maintenance</h3>
+<ul>
+<li>Over time, page splits cause indexes to become fragmented. Regular <strong>Rebuild</strong> (offline/online) or <strong>Reorganize</strong> (low impact) is required.</li>
+</ul>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<hr />
+<h2 id="7-database-design-patterns-olap">7. Database Design Patterns (OLAP)</h2>
+<h3 id="7-1-oltp-vs-olap-architecture">7.1 OLTP vs OLAP Architecture</h3>
+<ul>
+<li><strong>OLTP (Online Transaction Processing)</strong>: Normalized, many small writes/reads, current state.</li>
+<li><strong>OLAP (Online Analytical Processing)</strong>: Denormalized, massive scans, historical data, aggregates.</li>
+</ul>
+<h3 id="7-2-star-schema-facts-and-dimensions">7.2 Star Schema: Facts and Dimensions</h3>
+<ul>
+<li>A central <strong>Fact Table</strong> (numbers) joined to multiple <strong>Dimension Tables</strong> (descriptions).</li>
+<li>Simplest and fastest for most BI tools.</li>
+</ul>
+<h3 id="7-3-snowflake-schema-normalized-dimensions">7.3 Snowflake Schema: Normalized Dimensions</h3>
+<ul>
+<li>Dimension tables are themselves normalized.</li>
+<li>Saves space but adds join complexity and can slow down query performance.</li>
+</ul>
+<h3 id="7-4-fact-tables-transactional-vs-snapshot">7.4 Fact Tables: Transactional vs Snapshot</h3>
+<ul>
+<li><strong>Transactional</strong>: Record every event (e.g., every single sale).</li>
+<li><strong>Periodic Snapshot</strong>: Summarize state at intervals (e.g., end-of-day bank balance).</li>
+</ul>
+<h3 id="7-5-dimension-types-junk-degenerate-bridge">7.5 Dimension Types: Junk, Degenerate, Bridge</h3>
+<ul>
+<li><strong>Junk</strong>: Combine low-cardinality flags (e.g., is_active, gender) into one table.</li>
+<li><strong>Degenerate</strong>: Storing an ID (like Invoice_No) directly in the Fact table without a dim table.</li>
+<li><strong>Bridge</strong>: Used for Many-to-Many relationships in dimensions (e.g., one Book has many Authors).</li>
+</ul>
+<h3 id="7-6-scd-types-1-2-and-3-slowly-changing-dimensions">7.6 SCD Types 1, 2, and 3 (Slowly Changing Dimensions)</h3>
+<ul>
+<li><strong>Type 1</strong>: Overwrite (e.g., fixing a typo). No history.</li>
+<li><strong>Type 2</strong>: Add a new row with <code>Eff_Date</code> and <code>End_Date</code>. Full history tracking.</li>
+<li><strong>Type 3</strong>: Add a &quot;PreviousValue&quot; column. Limited history.</li>
+</ul>
+<p><a href="#table-of-contents">Back to Top</a></p></article>
+        <div class="pager">
+          <a href="../nosql-readme/index.html">← NoSQL Fundamentals &amp; Distributed Databases</a>
+          <a href="../readme/index.html">Database Management (DBMS) Master →</a>
+        </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap"><p>DBMS Master is a study series. Open a track, read the notes, then practice the questions aloud.</p></div>
+  </footer>
+  <div id="search-modal" class="search-modal-backdrop" aria-hidden="true">
+    <div class="search-modal-panel">
+      <div class="search-input-wrapper">
+        <input id="search-input" class="search-input" type="text" placeholder="Search notes, tracks, questions…" />
+        <kbd class="search-kbd" id="search-close-btn">ESC</kbd>
+      </div>
+      <div id="search-results" class="search-results-list"></div>
+    </div>
+  </div>
+  <script>window.SITE_SEARCH = [{"title":"NoSQL Fundamentals & Distributed Databases","track":"NOSQL","text":"# NoSQL Fundamentals & Distributed Databases [← Back to DBMS Index](../README.md) Welcome to the NoSQL Interview Questions repository. This guide covers the 4 main types of NoSQL d","url":"../nosql-readme/index.html"},{"title":"RDBMS Fundamentals & Database Concepts","track":"RDBMS","text":"# RDBMS Fundamentals & Database Concepts Welcome to the RDBMS Interview Questions repository. This guide consists of 50+ granular topics covering everything from core architecture ","url":"./index.html"},{"title":"Database Management (DBMS) Master","track":"Overview","text":"# Database Management (DBMS) Master Welcome to the DBMS Interview Questions repository. This guide covers relational databases, NoSQL systems, transactions, indexing, and distribut","url":"../readme/index.html"}];</script>
+  <script src="../../assets/site.js"></script>
+</body>
+</html>

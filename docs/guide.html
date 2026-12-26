@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#06080e" />
+  <meta name="description" content="This series asks the same interview questions of every database idea — schema, transactions, indexes, and distributed stores." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Outfit:wght@500;600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/site.css" />
+  <title>How to read — DBMS Master</title>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand-link" href="./index.html">
+        <span class="brand-logo-icon" aria-hidden="true"></span>
+        <span class="brand-text">
+          <span class="brand-title">DBMS Master</span>
+          <span class="brand-tagline">Relational · NoSQL · Transactions</span>
+        </span>
+      </a>
+      <nav class="desktop-nav" aria-label="Main Navigation">
+        <ul class="nav-links">
+          <li><a class="nav-link" href="./tracks/nosql/index.html" title="NOSQL">T1</a></li><li><a class="nav-link" href="./tracks/rdbms/index.html" title="RDBMS">T2</a></li><li><a class="nav-link" href="./tracks/overview/index.html" title="Overview">T3</a></li>
+          <li><a class="nav-link active" href="./guide.html">Guide</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button class="search-trigger-btn" type="button" data-open-search aria-label="Search notes">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span class="search-label">Search</span>
+          <kbd class="search-kbd">Ctrl K</kbd>
+        </button>
+        <button id="mobile-nav-toggle" class="mobile-nav-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+          <span class="hamburger-line"></span><span class="hamburger-line"></span><span class="hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div id="mobile-nav-backdrop" class="mobile-nav-backdrop" hidden></div>
+  <nav id="mobile-nav-panel" class="mobile-nav-panel" hidden>
+    <div class="mobile-nav-header">
+      <span>Navigate</span>
+      <button id="mobile-nav-close" class="mobile-nav-close" type="button" aria-label="Close menu">✕</button>
+    </div>
+    <ul class="mobile-nav-links">
+      <li><a class="mobile-nav-link" href="./index.html">Home</a></li>
+      <li><a class="mobile-nav-link" href="./tracks/nosql/index.html">NOSQL</a></li><li><a class="mobile-nav-link" href="./tracks/rdbms/index.html">RDBMS</a></li><li><a class="mobile-nav-link" href="./tracks/overview/index.html">Overview</a></li>
+      <li><a class="mobile-nav-link" href="./guide.html">Guide</a></li>
+    </ul>
+  </nav>
+  <main class="wrap">
+    <p class="kicker">How to read</p><div class="page-banner"><h1>Read the tracks in order</h1><p class="dek">This series asks the same interview questions of every database idea — schema, transactions, indexes, and distributed stores.</p></div><article class="prose"><h1 id="database-management-dbms-master">Database Management (DBMS) Master</h1>
+<p>Welcome to the DBMS Interview Questions repository. This guide covers relational databases, NoSQL systems, transactions, indexing, and distributed data design used in SDE interviews.</p>
+<p>Detailed tracks:</p>
+<ul>
+<li><a href="./RDBMS/README.md">RDBMS Fundamentals</a></li>
+<li><a href="./NOSQL/README.md">NoSQL Fundamentals</a></li>
+</ul>
+<h2 id="table-of-contents">Table of Contents</h2>
+<h3 id="1-database-basics">1. Database Basics</h3>
+<ul>
+<li>1.1 <a href="#11-what-is-a-dbms">What is a DBMS?</a></li>
+<li>1.2 <a href="#12-what-is-the-difference-between-dbms-and-rdbms">What is the difference between DBMS and RDBMS?</a></li>
+<li>1.3 <a href="#13-what-is-a-schema">What is a schema?</a></li>
+<li>1.4 <a href="#14-what-is-er-modeling">What is ER modeling?</a></li>
+</ul>
+<h3 id="2-relational-design">2. Relational Design</h3>
+<ul>
+<li>2.1 <a href="#21-what-are-primary-keys-and-foreign-keys">What are primary keys and foreign keys?</a></li>
+<li>2.2 <a href="#22-what-is-normalization">What is normalization?</a></li>
+<li>2.3 <a href="#23-what-are-1nf-2nf-3nf-and-bcnf">What are 1NF, 2NF, 3NF, and BCNF?</a></li>
+<li>2.4 <a href="#24-when-do-you-denormalize">When do you denormalize?</a></li>
+</ul>
+<h3 id="3-transactions-concurrency">3. Transactions &amp; Concurrency</h3>
+<ul>
+<li>3.1 <a href="#31-what-are-acid-properties">What are ACID properties?</a></li>
+<li>3.2 <a href="#32-what-are-isolation-levels">What are isolation levels?</a></li>
+<li>3.3 <a href="#33-what-is-mvcc">What is MVCC?</a></li>
+<li>3.4 <a href="#34-what-is-a-deadlock">What is a deadlock?</a></li>
+</ul>
+<h3 id="4-indexing-performance">4. Indexing &amp; Performance</h3>
+<ul>
+<li>4.1 <a href="#41-how-do-indexes-work">How do indexes work?</a></li>
+<li>4.2 <a href="#42-what-is-a-clustered-index">What is a clustered index?</a></li>
+<li>4.3 <a href="#43-what-is-a-covering-index">What is a covering index?</a></li>
+<li>4.4 <a href="#44-what-is-sargability">What is SARGability?</a></li>
+</ul>
+<h3 id="5-distributed-data-nosql">5. Distributed Data &amp; NoSQL</h3>
+<ul>
+<li>5.1 <a href="#51-what-is-the-cap-theorem">What is the CAP theorem?</a></li>
+<li>5.2 <a href="#52-what-is-base">What is BASE?</a></li>
+<li>5.3 <a href="#53-what-are-the-main-nosql-families">What are the main NoSQL families?</a></li>
+<li>5.4 <a href="#54-when-do-you-choose-sql-vs-nosql">When do you choose SQL vs NoSQL?</a></li>
+</ul>
+<h3 id="6-analytical-design">6. Analytical Design</h3>
+<ul>
+<li>6.1 <a href="#61-what-is-oltp-vs-olap">What is OLTP vs OLAP?</a></li>
+<li>6.2 <a href="#62-what-is-a-star-schema">What is a star schema?</a></li>
+<li>6.3 <a href="#63-what-are-scd-types">What are SCD types?</a></li>
+</ul>
+<hr />
+<h2 id="1-database-basics">1. Database Basics</h2>
+<h3 id="1-1-what-is-a-dbms">1.1 What is a DBMS?</h3>
+<ul>
+<li>A Database Management System stores, retrieves, secures, and manages data with a catalog, query engine, transaction log, and concurrency control.</li>
+<li>Core jobs: persistence, integrity, concurrent access, recovery, and efficient query execution.</li>
+</ul>
+<h3 id="1-2-what-is-the-difference-between-dbms-and-rdbms">1.2 What is the difference between DBMS and RDBMS?</h3>
+<ul>
+<li><strong>DBMS</strong>: general data manager. Storage may be hierarchical, network, document, or key-value.</li>
+<li><strong>RDBMS</strong>: implements the relational model with tables, keys, SQL, constraints, and ACID transactions.</li>
+</ul>
+<h3 id="1-3-what-is-a-schema">1.3 What is a schema?</h3>
+<ul>
+<li><strong>Logical schema</strong>: tables, columns, relationships, and constraints.</li>
+<li><strong>Physical schema</strong>: indexes, partitions, file layout, and storage settings.</li>
+</ul>
+<h3 id="1-4-what-is-er-modeling">1.4 What is ER modeling?</h3>
+<ul>
+<li>A conceptual model of entities, attributes, and relationships.</li>
+<li>Entities map to tables, attributes to columns, and identifiers to primary keys.</li>
+</ul>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<hr />
+<h2 id="2-relational-design">2. Relational Design</h2>
+<h3 id="2-1-what-are-primary-keys-and-foreign-keys">2.1 What are primary keys and foreign keys?</h3>
+<ul>
+<li><strong>Primary key</strong>: uniquely identifies a row and enforces entity integrity.</li>
+<li><strong>Foreign key</strong>: references a parent key and enforces referential integrity.</li>
+<li>Many-to-many relationships use a junction table with two foreign keys.</li>
+</ul>
+<h3 id="2-2-what-is-normalization">2.2 What is normalization?</h3>
+<ul>
+<li>Organizes data to reduce redundancy and avoid insert, update, and delete anomalies.</li>
+<li>Driven by functional dependencies: if A determines B, B should live with A.</li>
+</ul>
+<h3 id="2-3-what-are-1nf-2nf-3nf-and-bcnf">2.3 What are 1NF, 2NF, 3NF, and BCNF?</h3>
+<ul>
+<li><strong>1NF</strong>: atomic values, no repeating groups.</li>
+<li><strong>2NF</strong>: 1NF plus no partial dependency on a composite key.</li>
+<li><strong>3NF</strong>: 2NF plus no transitive dependency.</li>
+<li><strong>BCNF</strong>: every determinant is a candidate key.</li>
+</ul>
+<h3 id="2-4-when-do-you-denormalize">2.4 When do you denormalize?</h3>
+<ul>
+<li>Read-heavy reporting, fewer joins, and cached aggregates.</li>
+<li>Keep a clear source of truth and a refresh strategy so copies stay consistent.</li>
+</ul>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<hr />
+<h2 id="3-transactions-concurrency">3. Transactions &amp; Concurrency</h2>
+<h3 id="3-1-what-are-acid-properties">3.1 What are ACID properties?</h3>
+<ul>
+<li><strong>Atomicity</strong>: all-or-nothing commit, usually via WAL and rollback.</li>
+<li><strong>Consistency</strong>: constraints and invariants hold after each transaction.</li>
+<li><strong>Isolation</strong>: concurrent transactions do not corrupt each other's view of data.</li>
+<li><strong>Durability</strong>: committed data survives crashes through flushed logs and checkpoints.</li>
+</ul>
+<h3 id="3-2-what-are-isolation-levels">3.2 What are isolation levels?</h3>
+<ul>
+<li><strong>Read Uncommitted</strong>: dirty reads possible.</li>
+<li><strong>Read Committed</strong>: no dirty reads.</li>
+<li><strong>Repeatable Read</strong>: same row read twice returns the same value.</li>
+<li><strong>Serializable</strong>: transactions behave as if run one after another.</li>
+<li>Phenomena to name in interviews: dirty read, non-repeatable read, phantom, write skew.</li>
+</ul>
+<h3 id="3-3-what-is-mvcc">3.3 What is MVCC?</h3>
+<ul>
+<li>Multi-Version Concurrency Control keeps row versions so readers do not block writers.</li>
+<li>Used by PostgreSQL, Oracle, and InnoDB to raise concurrency without locking every read.</li>
+</ul>
+<h3 id="3-4-what-is-a-deadlock">3.4 What is a deadlock?</h3>
+<ul>
+<li>Two or more transactions wait on locks held by each other.</li>
+<li>Engines detect cycles and abort one victim. Prevention: lock in a consistent order and keep transactions short.</li>
+</ul>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<hr />
+<h2 id="4-indexing-performance">4. Indexing &amp; Performance</h2>
+<h3 id="4-1-how-do-indexes-work">4.1 How do indexes work?</h3>
+<ul>
+<li>An index is a sorted lookup structure, commonly a B+Tree, that finds rows without a full table scan.</li>
+<li>Tradeoff: faster reads, slower writes, extra storage.</li>
+</ul>
+<h3 id="4-2-what-is-a-clustered-index">4.2 What is a clustered index?</h3>
+<ul>
+<li>Stores table rows in index order. One clustered index per table.</li>
+<li>Non-clustered indexes store key + pointer (or clustering key) and may need a lookup.</li>
+</ul>
+<h3 id="4-3-what-is-a-covering-index">4.3 What is a covering index?</h3>
+<ul>
+<li>Contains every column the query needs, so the engine skips the base table lookup.</li>
+<li>SQL Server <code>INCLUDE</code> columns are a common way to cover a query.</li>
+</ul>
+<h3 id="4-4-what-is-sargability">4.4 What is SARGability?</h3>
+<ul>
+<li>Search ARGument-able predicates can use an index.</li>
+<li><code>WHERE Email = 'a@b.com'</code> can seek. <code>WHERE UPPER(Email) = 'A@B.COM'</code> usually cannot.</li>
+</ul>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<hr />
+<h2 id="5-distributed-data-nosql">5. Distributed Data &amp; NoSQL</h2>
+<h3 id="5-1-what-is-the-cap-theorem">5.1 What is the CAP theorem?</h3>
+<ul>
+<li>A distributed store can guarantee at most two of Consistency, Availability, and Partition tolerance during a network partition.</li>
+<li>Partition tolerance is required on real networks, so the practical choice is CP or AP.</li>
+</ul>
+<h3 id="5-2-what-is-base">5.2 What is BASE?</h3>
+<ul>
+<li><strong>Basically Available, Soft state, Eventually consistent</strong>.</li>
+<li>Common in AP systems that prefer uptime and reconcile later.</li>
+</ul>
+<h3 id="5-3-what-are-the-main-nosql-families">5.3 What are the main NoSQL families?</h3>
+<ul>
+<li><strong>Key-value</strong>: Redis, DynamoDB.</li>
+<li><strong>Document</strong>: MongoDB.</li>
+<li><strong>Wide-column</strong>: Cassandra, HBase.</li>
+<li><strong>Graph</strong>: Neo4j.</li>
+</ul>
+<h3 id="5-4-when-do-you-choose-sql-vs-nosql">5.4 When do you choose SQL vs NoSQL?</h3>
+<ul>
+<li><strong>SQL</strong>: relations, joins, strong consistency, ad-hoc queries.</li>
+<li><strong>NoSQL</strong>: flexible schema, horizontal scale, high write throughput, specialized access patterns.</li>
+<li>Polyglot persistence uses each store for the workload it fits.</li>
+</ul>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<hr />
+<h2 id="6-analytical-design">6. Analytical Design</h2>
+<h3 id="6-1-what-is-oltp-vs-olap">6.1 What is OLTP vs OLAP?</h3>
+<ul>
+<li><strong>OLTP</strong>: current operational state, many small reads and writes, normalized tables.</li>
+<li><strong>OLAP</strong>: historical analytics, large scans, aggregates, denormalized models.</li>
+</ul>
+<h3 id="6-2-what-is-a-star-schema">6.2 What is a star schema?</h3>
+<ul>
+<li>A fact table of measures joined to dimension tables of descriptive attributes.</li>
+<li>Snowflake schema normalizes dimensions further, which saves space and adds joins.</li>
+</ul>
+<h3 id="6-3-what-are-scd-types">6.3 What are SCD types?</h3>
+<ul>
+<li><strong>Type 1</strong>: overwrite, no history.</li>
+<li><strong>Type 2</strong>: new row with effective dates, full history.</li>
+<li><strong>Type 3</strong>: previous-value column, limited history.</li>
+</ul>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<hr />
+<p>Personal Project by Abhinav Jha</p></article>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap"><p>DBMS Master is a study series. Open a track, read the notes, then practice the questions aloud.</p></div>
+  </footer>
+  <div id="search-modal" class="search-modal-backdrop" aria-hidden="true">
+    <div class="search-modal-panel">
+      <div class="search-input-wrapper">
+        <input id="search-input" class="search-input" type="text" placeholder="Search notes, tracks, questions…" />
+        <kbd class="search-kbd" id="search-close-btn">ESC</kbd>
+      </div>
+      <div id="search-results" class="search-results-list"></div>
+    </div>
+  </div>
+  <script>window.SITE_SEARCH = [{"title":"NoSQL Fundamentals & Distributed Databases","track":"NOSQL","text":"# NoSQL Fundamentals & Distributed Databases [← Back to DBMS Index](../README.md) Welcome to the NoSQL Interview Questions repository. This guide covers the 4 main types of NoSQL d","url":"./notes/nosql-readme/index.html"},{"title":"RDBMS Fundamentals & Database Concepts","track":"RDBMS","text":"# RDBMS Fundamentals & Database Concepts Welcome to the RDBMS Interview Questions repository. This guide consists of 50+ granular topics covering everything from core architecture ","url":"./notes/rdbms-readme/index.html"},{"title":"Database Management (DBMS) Master","track":"Overview","text":"# Database Management (DBMS) Master Welcome to the DBMS Interview Questions repository. This guide covers relational databases, NoSQL systems, transactions, indexing, and distribut","url":"./notes/readme/index.html"}];</script>
+  <script src="./assets/site.js"></script>
+</body>
+</html>

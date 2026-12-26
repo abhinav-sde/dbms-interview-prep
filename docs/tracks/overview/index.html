@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#06080e" />
+  <meta name="description" content="Overview" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Outfit:wght@500;600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../assets/site.css" />
+  <title>Overview — DBMS Master</title>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand-link" href="../../index.html">
+        <span class="brand-logo-icon" aria-hidden="true"></span>
+        <span class="brand-text">
+          <span class="brand-title">DBMS Master</span>
+          <span class="brand-tagline">Relational · NoSQL · Transactions</span>
+        </span>
+      </a>
+      <nav class="desktop-nav" aria-label="Main Navigation">
+        <ul class="nav-links">
+          <li><a class="nav-link" href="../nosql/index.html" title="NOSQL">T1</a></li><li><a class="nav-link" href="../rdbms/index.html" title="RDBMS">T2</a></li><li><a class="nav-link active" href="./index.html" title="Overview">T3</a></li>
+          <li><a class="nav-link" href="../../guide.html">Guide</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button class="search-trigger-btn" type="button" data-open-search aria-label="Search notes">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span class="search-label">Search</span>
+          <kbd class="search-kbd">Ctrl K</kbd>
+        </button>
+        <button id="mobile-nav-toggle" class="mobile-nav-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+          <span class="hamburger-line"></span><span class="hamburger-line"></span><span class="hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div id="mobile-nav-backdrop" class="mobile-nav-backdrop" hidden></div>
+  <nav id="mobile-nav-panel" class="mobile-nav-panel" hidden>
+    <div class="mobile-nav-header">
+      <span>Navigate</span>
+      <button id="mobile-nav-close" class="mobile-nav-close" type="button" aria-label="Close menu">✕</button>
+    </div>
+    <ul class="mobile-nav-links">
+      <li><a class="mobile-nav-link" href="../../index.html">Home</a></li>
+      <li><a class="mobile-nav-link" href="../nosql/index.html">NOSQL</a></li><li><a class="mobile-nav-link" href="../rdbms/index.html">RDBMS</a></li><li><a class="mobile-nav-link active" href="./index.html">Overview</a></li>
+      <li><a class="mobile-nav-link" href="../../guide.html">Guide</a></li>
+    </ul>
+  </nav>
+  <main class="wrap">
+    <p class="breadcrumb-nav"><a href="../../index.html">Home</a> / <span>Overview</span></p>
+        <div class="page-banner"><p class="kicker">Track</p><h1>Overview</h1><p class="dek">1 notes in this track.</p></div>
+        <div class="note-list"><a class="note-row" href="../../notes/readme/index.html"><strong>Database Management (DBMS) Master</strong><small>README.md</small></a></div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap"><p>DBMS Master is a study series. Open a track, read the notes, then practice the questions aloud.</p></div>
+  </footer>
+  <div id="search-modal" class="search-modal-backdrop" aria-hidden="true">
+    <div class="search-modal-panel">
+      <div class="search-input-wrapper">
+        <input id="search-input" class="search-input" type="text" placeholder="Search notes, tracks, questions…" />
+        <kbd class="search-kbd" id="search-close-btn">ESC</kbd>
+      </div>
+      <div id="search-results" class="search-results-list"></div>
+    </div>
+  </div>
+  <script>window.SITE_SEARCH = [{"title":"NoSQL Fundamentals & Distributed Databases","track":"NOSQL","text":"# NoSQL Fundamentals & Distributed Databases [← Back to DBMS Index](../README.md) Welcome to the NoSQL Interview Questions repository. This guide covers the 4 main types of NoSQL d","url":"../../notes/nosql-readme/index.html"},{"title":"RDBMS Fundamentals & Database Concepts","track":"RDBMS","text":"# RDBMS Fundamentals & Database Concepts Welcome to the RDBMS Interview Questions repository. This guide consists of 50+ granular topics covering everything from core architecture ","url":"../../notes/rdbms-readme/index.html"},{"title":"Database Management (DBMS) Master","track":"Overview","text":"# Database Management (DBMS) Master Welcome to the DBMS Interview Questions repository. This guide covers relational databases, NoSQL systems, transactions, indexing, and distribut","url":"../../notes/readme/index.html"}];</script>
+  <script src="../../assets/site.js"></script>
+</body>
+</html>
